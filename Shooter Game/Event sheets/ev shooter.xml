@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>ev shooter</name>
+    <events>
+        <variable constant="0" name="score" sid="121878256880837" static="0" type="number">0</variable>
+        <event-block sid="672633942878156">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="493095489242289" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="877782506143131" type="peluru" />
+            </actions>
+        </event-block>
+        <event-block sid="840708091256735">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="672239955176193" type="System" />
+            </conditions>
+            <actions>
+                <action id="-22" name="Set angle toward position" sid="853440608742635" type="shooter">
+                    <param id="0" name="X">Mouse.X</param>
+                    <param id="1" name="Y">Mouse.Y</param>
+                </action>
+                <action id="0" name="Set text" sid="864716827504899" type="score">
+                    <param id="0" name="Text">&quot;score = &quot;&amp;score</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="403585747475941">
+            <conditions>
+                <condition id="0" name="On click" sid="140930693298931" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Spawn another object" sid="230055941714990" type="shooter">
+                    <param id="0" name="Object">peluru</param>
+                    <param id="1" name="Layer">2</param>
+                    <param id="2" name="Image point">1</param>
+                </action>
+                <action behavior="Physics" id="3" name="Apply impulse" sid="131140487330887" type="peluru">
+                    <param id="0" name="Impulse X">distance(Self.X,Self.Y,Mouse.X,Mouse.AbsoluteY)/20</param>
+                    <param id="1" name="Impulse Y">shooter.Angle</param>
+                    <param id="2" name="Image point">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="532480703613049">
+            <conditions>
+                <condition id="0" name="On collision with another object" sid="440633918903260" type="box">
+                    <param id="0" name="Object">sensor</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Add to" sid="796552802737860" type="System">
+                    <param id="0" name="Variable">score</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-9" name="Destroy" sid="435830671431702" type="box" />
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>
